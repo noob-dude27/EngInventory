@@ -51,7 +51,6 @@ class test_boundary_cases(unittest.TestCase):
     def test_enqueue_after_empty(self):
         self.q.enqueue(10)
         self.q.dequeue()
-
         self.q.enqueue(20)
 
         self.assertEqual(self.q.peek(), 20)
@@ -97,6 +96,7 @@ class test_edge_cases(unittest.TestCase):
         self.assertEqual(self.q.dequeue(), 0)
         self.assertIs(self.q.dequeue(), False)
         self.assertEqual(self.q.dequeue(), "")
+
 
 if __name__ == "__main__":
     unittest.main()

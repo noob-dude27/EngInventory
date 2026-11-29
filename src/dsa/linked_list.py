@@ -1,6 +1,5 @@
 # Module by: EZRA FORTUNADO
 #   core operations have now been added
-#   positional methods are nice to have but not required yet, to be implement as needed
 
 # TODO: ADD COMPLEXITY TABLE  AND DESC
 
@@ -33,7 +32,92 @@ class linked_list:
         self.tail = None
         self.size = 0
 
-    # user methods below
+    # SEARCH
+        # This is a hash_table dependency
+    def find(self, data, data_index=None): 
+        """
+        Searches the linked list for the first node containing the matching value.
+
+        Args:
+            data: The value to search for.
+            data_index: Assuming the data is iterable, finds the value at such index.
+
+        Returns:
+            node: The first node containing the specified value.
+                If no matching node exists, returns None.
+        """
+        current = self.head
+
+        while current is not None:
+            target = current.data
+
+            if data_index is not None:
+                target = target[data_index]
+
+            if target == data:
+                return current
+
+            current = current.next
+
+        return None
+
+    # ACCESS
+    def get_at_pos(self, position):
+        """
+        Retrieves the node at the specified position.
+
+        Args:
+            pos: The index of the node to retrieve.
+
+        Returns:
+            node: returns the node at that position
+        """
+        if not isinstance(position, int) or isinstance(position, bool):
+            return None
+        
+        if position < 0 or position >= self.size:
+            return None
+
+        current = self.head
+
+        for _ in range(position):
+            if current is None:
+                return None
+
+            current = current.next
+
+        return current
+
+    # TRAVERSAL
+    def traverse(self, reverse=False):
+        """
+        Retrieves the values stored in the linked list.
+
+        Args:
+            reverse (bool): If True, traverses from tail to head.
+            Defaults to False, which traverses from head to tail.
+
+        Returns:
+            list: A list containing the values in traversal order.
+        """
+        if reverse:
+            current = self.tail
+        else:
+            current = self.head
+        
+        result = []
+
+        while current != None:
+            result.append(current.data)
+
+            if reverse:
+                current = current.prev
+            else:
+                current = current.next
+
+        return result    
+    
+    # INSERTION
     def insert_at_tail(self, data):
         """
         Inserts a node at the end of the linked list.
@@ -81,136 +165,53 @@ class linked_list:
         self.size += 1
 
         return new
-    
-    def remove(self, data):
+
+    def insert_at_pos(self, data, position):
         """
-        Removes the first node containing the specified value.
+        Inserts a new node at the specified position relative 
+        to the head. It pushes the current node occupying that spot 
+        tailwards.
 
         Args:
-            data: The value to search for and remove.
+            pos: The index at which to insert the new node.
+            data: The value to store in the new node.
 
         Returns:
-            bool: True if a node was removed, False if no
-            matching node was found.
+            Not implemented.
         """
-        current = self.find(data)
-
-        if current == None:
+        if not isinstance(position, int) or isinstance(position, bool):
             return False
 
-        if current.prev != None:
-            current.prev.next = current.next
-        else:
-            self.head = current.next
-
-        if current.next != None:
-            current.next.prev = current.prev
-        else:
-            self.tail = current.prev
-
-        current.prev = None
-        current.next = None
-
-        self.size -= 1
-        return True
-
-    def find(self, data, data_index=None):
-        """
-        Searches the linked list for the first matching value.
-
-        Args:
-            data: The value to search for.
-            data_index: Assuming the data is iterable, finds the value at such index.
-
-        Returns:
-            node: The first node containing the specified value,
-                or None if no matching node exists.
-        """
-        current = self.head
-
-        while current is not None:
-            target = current.data
-
-            if data_index is not None:
-                target = target[data_index]
-
-            if target == data:
-                return current
-
-            current = current.next
-
-        return None
-
-    def traverse(self, reverse=False):
-        """
-        Retrieves the values stored in the linked list.
-
-        Args:
-            reverse (bool): If True, traverses from tail to head.
-                Defaults to False, which traverses from head to tail.
-
-        Returns:
-            list: A list containing the values in traversal order.
-        """
-        result = []
-
-        if reverse:
-            current = self.tail
-            position = self.size # probably needs refactoring
-            while current != None and position > 0:
-                result.append(current.data)
-                position -= 1
-                current = current.prev
-        else:
-            position = 0
-            current = self.head
-            while current != None and position < self.size:
-                result.append(current.data)
-                position += 1
-                current = current.next
-
-        return result
-
-    def clear(self):
-        """
-        Removes all nodes from the linked list and resets size count.
-        """
-        self.head = None
-        self.tail = None
-        self.size = 0
-
-    def update_at_first(self, data, new_data, data_index=None):
-        # Probably needs better tests of its own
-        """
-        Overwrites the data of the first matching node with new_data.
-        If the data in question is an iterable (e.g, list) and
-        data_index is supplied, it overwrites the data at that index.
-
-        If multiple nodes contain the same data, it overwrites
-        the first one it finds. 
-
-        Args:
-            data: The data required to match to a node
-            new_data: The data to change the node value
-            index: For iterable data, overwrites the data with new_data at that index
-
-        Returns:
-            bool: True if update was succesful, else False.
-        """
-        current = self.find(data,data_index)
-
-        if current == None:
+        if position < 0 or position > self.size:
             return False
 
-        if data_index == None:
-            current.data = new_data
-        else:
-            current.data[data_index] = new_data
+        if position == 0:
+            return self.insert_at_head(data)
+
+        if position == self.size:
+            return self.insert_at_tail(data)
+
+        new = node(data)
+        old = self.get_at_pos(position - 1)
+
+        new.next = old.next
+        new.prev = old
+
+        old.next.prev = new
+        old.next = new
+
+        self.size += 1
 
         return True
-
+  
+    # REMOVAL
     def remove_at_head(self):
-        # write docs for this
+        """
+        Removes the first node of the linked list.
+
+        Returns:
+            bool: True if a node was removed, False otherwise.
+        """
         if self.head != None:
             old_head = self.head
             self.head = self.head.next
@@ -227,7 +228,12 @@ class linked_list:
             return False
         
     def remove_at_tail(self):
-        # write docs for this
+        """
+        Removes the first node of the linked list.
+        
+        Returns:
+            bool: True if a node was removed, False otherwise.
+        """
         if self.tail != None:
             old_tail = self.tail
             self.tail = self.tail.prev
@@ -244,50 +250,82 @@ class linked_list:
         else:
             return False
 
-    # NOT IMPLEMENTED YET
-    def insert_at_pos(self, data, position):
-        """
-        Inserts a new node at the specified position relative 
-        to the head. It pushes the current node occupying that spot 
-        tailwards.
-
-        Args:
-            pos: The index at which to insert the new node.
-            data: The value to store in the new node.
-
-        Returns:
-            Not implemented.
-        """
-         
-    def remove_at_pos(self, data, position):
+    def remove_at_pos(self, position):
         """
         Removes a node at a specified position.
 
         Returns:
-            Not implemented.
+            bool: True if a node was removed, False otherwise.
         """
         # implement as needed
-        pass
+        if not isinstance(position, int) or isinstance(position, bool):
+            return False
 
-    def get_at_pos(self, data, position):
+        if position < 0 or position >= self.size:
+            return False
+
+        node = self.get_at_pos(position)
+        node.next.prev = node.prev
+        node.prev.next = node.next
+        node = None
+
+        self.size -= 1
+
+        return True
+
+    def remove_node(self, node):
         """
-        Retrieves the node at the specified position.
+        Removes the supplied node from the linked_list itself
 
         Args:
-            pos: The index of the node to retrieve.
+            data: The value to search for and remove.
 
         Returns:
-            Not implemented.
+            bool: True if a node was removed, False otherwise.
         """
-        # implement as needed
-        pass
+        if node == None:
+            return False
 
-    def update_at_pos(self, data, position):
+        if node.prev != None:
+            node.prev.next = node.next
+        else:
+            self.head = node.next
+
+        if node.next != None:
+            node.next.prev = node.prev
+        else:
+            self.tail = node.prev
+
+        node.prev = None
+        node.next = None
+
+        self.size -= 1
+        return True
+
+    # MODIFICATION
+    def update_node(self, node_, new_data):
         """
-        Not implemented
+        Overwrites the node's data with new_data.
+
+        Args:
+            node_: A linked_list node
+            new_data: The new data to be applied
+        Returns:
+            bool: Returns true if success, false otherwise.
         """
-        # implement as needed
-        pass
+
+        if not isinstance(node_ ,node):
+            return False
+            
+        node_.data = new_data
+        return True
+
+    # CLEAR
+    def clear(self):
+        """
+        Removes all nodes from the linked list and resets size count.
+        """
+        self.head = None
+        self.tail = None
+        self.size = 0
     
-if __name__ == "__main__":
-    pass

@@ -75,12 +75,6 @@ class queue:
         """
         return self.ll.traverse(reverse)
 
-    def update(self):
-        """
-        Not implemented yet.
-        """
-        pass
-
     def is_empty(self):
         if self.ll.size == 0:
             return True
