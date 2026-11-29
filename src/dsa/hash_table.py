@@ -141,7 +141,7 @@ class hash_table:
         if current is None:
             return False
 
-        status = bucket.remove(current.data)
+        status = bucket.remove_node(current)
 
         if status:
             self.element_count -= 1
@@ -150,7 +150,8 @@ class hash_table:
 
     def peek(self, index=None):
         """
-        Views the contents of the hash table without modifying it.
+        Returns the contents of the hash_table in chained form.
+        It can also return a specific bucket located on an index.
 
         Args:
             index (int, optional): Specific bucket index to inspect.
@@ -166,7 +167,25 @@ class hash_table:
             buckets = []
             for bucket in self.buckets:
                 buckets.append(bucket.traverse())
+
             return buckets
+
+    def get_all(self):
+        """
+        Similar to peek() but contents are not in chained form.
+        Instead it returns a 2d array of buckets
+
+        Returns:
+            list: 2d array of buckets in non-chained form
+        """
+        buckets = []
+        for bucket in self.buckets:
+            current = bucket.head
+            while current != None:
+                buckets.append(current.data)
+                current = current.next
+
+        return buckets
 
     def resize(self):
         """
@@ -216,6 +235,7 @@ class hash_table:
 
         if current is not None:
             current.data[1] = new_value
+
             return True
         
         return False
@@ -237,6 +257,8 @@ class hash_table:
         data = bucket.find(key, data_index=0) 
 
         if data != None:
+
             return True
         else:
+        
             return False

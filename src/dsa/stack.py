@@ -73,12 +73,6 @@ class stack:
         """
         return self.ll.traverse()
 
-    def update(self,data,new_data,index):
-        """
-        Not implemented yet.
-        """
-        pass
-
     def is_empty(self):
         if self.ll.size == 0:
             return True
