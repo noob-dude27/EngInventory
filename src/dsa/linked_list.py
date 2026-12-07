@@ -177,7 +177,7 @@ class linked_list:
             data: The value to store in the new node.
 
         Returns:
-            Not implemented.
+            bool: If the operations succeeds returns True, false otherwise
         """
         if not isinstance(position, int) or isinstance(position, bool):
             return False
