@@ -1,3 +1,4 @@
+# MODULE BY: YSABEL TOBIAS
 """Trie (prefix tree) implementation.
 
 Run:  python trie.py

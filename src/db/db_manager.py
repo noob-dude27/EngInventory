@@ -345,10 +345,10 @@ class categories_repository:
 
     # --- COMMON ---
     def get_categories(self):
-        return self.database.fetch_all("category")
+        return self.database.fetch_all("categories")
 
     def get_category(self, category_id):
-        return self.database.fetch_one("category", "category_id", category_id)
+        return self.database.fetch_one("categories", "category_id", category_id)
 
     def add_category(self, category_name):
         self.database.insert_data(
@@ -375,3 +375,5 @@ class categories_repository:
         self.database.commit()
 
     # --- SPECIAL ---
+    def get_category_id(self, category):
+        return self.database.fetch_one("categories", "category", category)[0]

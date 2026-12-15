@@ -3,7 +3,7 @@ from src.ui.ui_manager import ui_manager
 from src.db.db_manager import db_manager
 from src.services.auth_manager import auth_manager
 
-default_path = "src/db/schema.db"
+default_path = "src/db/inventory.db"
 
 # TODO: Use status codes soon
 
@@ -56,6 +56,7 @@ class app_manager:
 
     # call directly to the admin?
     # NOTE: probably needs data structures?
+    # ---------------------------------------------------------------------- 
     def get_items(self):
         items = self.db.items.get_clean_items()
         return items
@@ -66,6 +67,17 @@ class app_manager:
 
     def get_asset(self, item_id):
         return self.db.assets.get_asset(item_id)
+
+    def get_categories(self):
+        return self.db.categories.get_categories()
+
+    def insert_new_item(self, data):
+        category_id = self.db.categories.get_category_id(data[1])
+        self.db.items.add_item(data[0], category_id, data[2], data[3], data[4])
+
+    def insert_new_asset(self, data):
+        self.db.assets.add_asset(data[0], data[1], data[2], data[3], data[4])
+    # ---------------------------------------------------------------------- 
 
 if __name__ == "__main__":
     pass

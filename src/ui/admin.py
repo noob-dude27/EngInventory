@@ -1,10 +1,10 @@
-
 from PyQt6.QtWidgets import QMainWindow, QTableWidgetItem, QLabel
 from PyQt6.QtGui import QPixmap
 from PyQt6.QtCore import Qt
 from src.ui.conv.admin_conv import Ui_MainWindow
+from src.ui.edit_item import edit_item_window
+from src.ui.edit_asset import edit_asset_window
 
-import os
 PLACEHOLDER_IMAGE = "assets/icons/placeholder.png"
 
 class admin_window(QMainWindow):
@@ -24,8 +24,10 @@ class admin_window(QMainWindow):
         self.populate_inventory_items()
 
     def connect_signals(self):
-        self.ui.items_tbl.cellClicked.connect(self.populate_inventory_assets)
-        self.ui.assets_tbl.cellClicked.connect(self.populate_asset_description)
+        self.ui.items_tbl.itemSelectionChanged.connect(self.populate_inventory_assets)
+        self.ui.assets_tbl.itemSelectionChanged.connect(self.populate_asset_description)
+        self.ui.new_item_btn.clicked.connect(self.open_edit_item_window)
+        self.ui.asset_add_btn.clicked.connect(self.open_edit_asset_window)
 
     # Clean this
     def populate_inventory_items(self):
@@ -63,8 +65,12 @@ class admin_window(QMainWindow):
         table.setRowHeight(row_index, 90) if items else None
 
     # Clean this
-    def populate_inventory_assets(self, row, _):
+    def populate_inventory_assets(self):
+        self.ui.asset_add_btn.setEnabled(True)
+        self.ui.asset_del_btn.setEnabled(True)
+
         table = self.ui.items_tbl
+        row = table.currentRow()
         row_data = []
 
         self.clear_assets()
@@ -77,7 +83,6 @@ class admin_window(QMainWindow):
         assets_basic_info = []
         for asset in assets:
             basic_info = (asset[0], asset[2], asset[3], asset[6])
-            print(basic_info)
             assets_basic_info.append(basic_info)
 
         assets_table = self.ui.assets_tbl
@@ -97,9 +102,10 @@ class admin_window(QMainWindow):
         self.ui.item_name_lbl.setText(row_data[1])
 
     # Clean this
-    def populate_asset_description(self, row, _):
+    def populate_asset_description(self):
         table = self.ui.assets_tbl
         row_data = []
+        row = table.currentRow()
 
         asset_desc_table = self.ui.asset_desc_tbl
         asset_desc_table.setSortingEnabled(False)
@@ -110,7 +116,6 @@ class admin_window(QMainWindow):
             row_data.append(item.text() if item else None)
 
         asset = self.app.get_asset(row_data[0])
-        print(asset)
 
         for row_index, value in enumerate(asset):
             cell = QTableWidgetItem(
@@ -122,11 +127,25 @@ class admin_window(QMainWindow):
 
         self.ui.asset_id_lbl.setText(row_data[1])
 
+    # Clean this
     def clear_assets(self):
         self.ui.asset_desc_tbl.clearContents()
         self.ui.assets_tbl.clearContents()
         self.ui.item_name_lbl.clear()
         self.ui.asset_id_lbl.clear()
 
-    def refresh_data(self):
-        print("Refreshing admin data...")
+    def open_edit_item_window(self):
+        self.edit_item_window = edit_item_window(self.app, self)
+        self.edit_item_window.exec()
+        self.populate_inventory_items()
+
+    def open_edit_asset_window(self):
+        row = self.ui.items_tbl.currentRow()
+        item_id = self.ui.items_tbl.item(row, 0).text()
+        item_name= self.ui.items_tbl.item(row, 1).text()
+        item_model= self.ui.items_tbl.item(row, 4).text()
+
+        self.edit_asset_window = edit_asset_window(self.app, item_id, item_name, item_model, self)
+        self.edit_asset_window.exec()
+
+        self.populate_inventory_assets()
