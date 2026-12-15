@@ -2,11 +2,7 @@
 
 # TODO: ADD COMPLEXITY TABLE  AND DESC
 
-# Temp fix as I fix import problems
-try:
-    from . import linked_list as ll # this runs outside of the current direcotry
-except ImportError:
-    import linked_list as ll # this runs when the file itself is executed
+from src.dsa.linked_list import linked_list
 
 class hash_table:
     """
@@ -38,7 +34,7 @@ class hash_table:
             raise ValueError
         self.size = size
 
-        self.buckets = [ll.linked_list() for _ in range(size)]  # nodes go here
+        self.buckets = [linked_list() for _ in range(size)]  # nodes go here
         self.load_factor = load_factor
         self.element_count = 0
 
@@ -196,7 +192,7 @@ class hash_table:
         """
         self.size = self.size * 2
         old_buckets = self.buckets
-        self.buckets = [ll.linked_list() for _ in range(self.size)]
+        self.buckets = [linked_list() for _ in range(self.size)]
 
         for old_bucket in old_buckets:
             current = old_bucket.head
@@ -216,7 +212,7 @@ class hash_table:
         Reinitializes all buckets while retaining the current table size.
         Resets the element count to zero.
         """
-        self.buckets = [ll.linked_list() for _ in range(self.size)]
+        self.buckets = [linked_list() for _ in range(self.size)]
         self.element_count = 0
 
     def update(self, key, new_value):

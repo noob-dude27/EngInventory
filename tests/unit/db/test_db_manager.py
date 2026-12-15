@@ -1,11 +1,11 @@
-from src.db.db_manager import database_interface
+from src.db.db_manager import db_manager
 import unittest
 
 class test_normal_cases(unittest.TestCase):
-    # NOTE: Entries resemble something like: (rowid, name, role, id_number)
+    # NOTE: Entries resemble something like: (rowid, name, role, reference_no)
 
     def setUp(self):
-        self.database = database_interface("tests/unit/db/test_schema.db")
+        self.database = db_manager("tests/unit/db/test_schema.db")
 
     def tearDown(self):
         self.database.rollback()

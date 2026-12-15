@@ -1,8 +1,4 @@
-# Temp fix as I fix import problems
-try:
-    from . import linked_list as ll # this runs outside of the current direcotry
-except ImportError:
-    import linked_list as ll # this runs when the file itself is executed
+from src.dsa.linked_list import linked_list
 
 # TODO: ADD COMPLEXITY TABLE  AND DESC
 
@@ -16,7 +12,7 @@ class stack:
         ll (linked_list): creates its own linked_list.
     """
     def __init__(self):
-        self.ll = ll.linked_list()
+        self.ll = linked_list()
 
     @property
     def size(self):
