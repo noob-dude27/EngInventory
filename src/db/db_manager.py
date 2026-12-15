@@ -1,12 +1,18 @@
 import sqlite3 as sql3
 
-default_path = "src/db/schema.db"
-
 # GENERIC
-class database_interface:
+class db_manager:
     def __init__(self, path):
         self.path = path
+        
         self.connect()
+
+        self.users = users_repository(self)
+        self.items = items_repository(self)
+        self.assets = assets_repository(self)
+        self.loans = loans_repository(self)
+        self.waitlist = waitlist_repository(self)
+        self.categories = categories_repository(self)
         
     def connect(self):
         self.connection = sql3.connect(self.path)
@@ -21,9 +27,14 @@ class database_interface:
         self.cursor.execute(query, params)
         return self.cursor
 
-    def fetch_all(self, table):
+    def fetch_all(self, table, row=None, condition=None):
         query = f"SELECT * FROM {table}"
         self.execute(query)
+
+        if row != None and condition != None:
+            query = f"SELECT * FROM {table} WHERE {row} = ?"
+            self.execute(query, (condition,))
+
         return self.cursor.fetchall()
         
     def fetch_one(self, table, row, condition):
@@ -103,6 +114,10 @@ class users_repository:
         self.database.commit()
 
     # --- SPECIAL --- 
+    def get_user_by_login(self, name, reference_no):
+        query = f"""SELECT * FROM users WHERE name = ? AND reference_no = ?"""
+        self.database.execute(query, (name,reference_no))
+        return self.database.cursor.fetchone()
 
 class items_repository:
     def __init__(self, database):
@@ -149,6 +164,24 @@ class items_repository:
         self.database.commit()
 
     # --- SPECIAL --- 
+    def get_clean_item():
+        # NOTE: Implement soon
+        pass
+
+    def get_clean_items(self):
+        query = """
+            SELECT
+                items.item_id,
+                items.name,
+                categories.category,
+                items.manufacturer,
+                items.model,
+                items.img_location
+            FROM items
+            LEFT JOIN categories
+                ON items.category_id = categories.category_id
+        """
+        return self.database.execute(query).fetchall()
 
 class assets_repository:
     # NOTE:
@@ -201,6 +234,8 @@ class assets_repository:
         self.database.commit()
 
     # --- SPECIAL --- 
+    def get_assets_by_item_id(self, item_id):
+        return self.database.fetch_all("assets", "item_id", item_id)
 
 class loans_repository:
     def __init__(self, database):
@@ -254,6 +289,8 @@ class loans_repository:
         self.database.commit()
 
     # --- SPECIAL ---
+    def get_active_loans(self):
+        return self.database.fetch_all("loans", "status", "BORROWED")
 
 class waitlist_repository:
     def __init__(self, database):
@@ -338,8 +375,3 @@ class categories_repository:
         self.database.commit()
 
     # --- SPECIAL ---
-
-if __name__ == "__main__":
-    database = database_interface(default_path)
-    ur = users_repository(database)
-    ur.add_user("Jane", "STUDENT", "123", "26-1-0004")
