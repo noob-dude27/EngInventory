@@ -1,24 +1,24 @@
 # Test by: EZRA FORTUNADO
 # TODO: Improve readability of code, learn how to write better tests cuz this sucks
 
-from src.dsa.hash_table import hash_table
-from src.dsa.linked_list import linked_list
+from src.dsa.hash_table import HashTable
+from src.dsa.linked_list import LinkedList
 
 import unittest
 
-class test_normal_cases(unittest.TestCase):
+class TestNormalCases(unittest.TestCase):
     def setUp(self):
-        self.ht = hash_table()
+        self.ht = HashTable()
 
     def test_init_default(self):
-        new_ht = hash_table()
-        self.assertTrue(type(new_ht.buckets[0]), type(linked_list()))
+        new_ht = HashTable()
+        self.assertTrue(type(new_ht.buckets[0]), type(LinkedList()))
         self.assertEqual(new_ht.buckets[0].size, 0)
 
     def test_init_custom(self):
-        new_ht = hash_table(10, 1)
+        new_ht = HashTable(10, 1)
         for i in range(10):
-            self.assertTrue(type(new_ht.buckets[i]), type(linked_list()))
+            self.assertTrue(type(new_ht.buckets[i]), type(LinkedList()))
             self.assertEqual(new_ht.buckets[i].size, 0)
 
     def test_insert_single(self):
@@ -59,15 +59,15 @@ class test_normal_cases(unittest.TestCase):
         self.assertEqual(self.ht.retrieve("good"), "night")
 
 
-class test_boundary_cases(unittest.TestCase):
+class TestBoundaryCases(unittest.TestCase):
     def setUp(self):
         ht_size = 1
         load_factor = 1000 # I set this to an impossible value to force collision
-        self.ht = hash_table(ht_size, load_factor)
+        self.ht = HashTable(ht_size, load_factor)
 
     def test_init_size_zero(self):
         with self.assertRaises(ValueError):
-            hash_table(0)
+            HashTable(0)
         
     def test_insert_collision(self):
         self.ht.insert("Hello", "World")
@@ -92,9 +92,9 @@ class test_boundary_cases(unittest.TestCase):
         self.assertEqual(self.ht.retrieve("Hey"), "There")
             
         
-class test_edge_cases(unittest.TestCase):
+class TestEdgeCases(unittest.TestCase):
     def setUp(self):
-        self.ht = hash_table()
+        self.ht = HashTable()
 
     def test_insert_duplicate(self):
         self.assertTrue(self.ht.insert("Hello", "World"))
@@ -110,10 +110,10 @@ class test_edge_cases(unittest.TestCase):
 
     def test_invalid_capacity(self):
         with self.assertRaises(ValueError):
-            hash_table(-10)
+            HashTable(-10)
 
     def test_invalid_key(self):
-        ht = hash_table()
+        ht = HashTable()
         with self.assertRaises(TypeError):
             ht.insert(None, "value")
 

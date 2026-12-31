@@ -2,9 +2,9 @@
 
 # TODO: ADD COMPLEXITY TABLE  AND DESC
 
-from src.dsa.linked_list import linked_list
+from src.dsa.linked_list import LinkedList
 
-class hash_table:
+class HashTable:
     """
     A hash table implementation using separate chaining for collision handling.
 
@@ -34,7 +34,7 @@ class hash_table:
             raise ValueError
         self.size = size
 
-        self.buckets = [linked_list() for _ in range(size)]  # nodes go here
+        self.buckets = [LinkedList() for _ in range(size)]  # nodes go here
         self.load_factor = load_factor
         self.element_count = 0
 
@@ -146,7 +146,7 @@ class hash_table:
 
     def peek(self, index=None):
         """
-        Returns the contents of the hash_table in chained form.
+        Returns the contents of the HashTable in chained form.
         It can also return a specific bucket located on an index.
 
         Args:
@@ -192,7 +192,7 @@ class hash_table:
         """
         self.size = self.size * 2
         old_buckets = self.buckets
-        self.buckets = [linked_list() for _ in range(self.size)]
+        self.buckets = [LinkedList() for _ in range(self.size)]
 
         for old_bucket in old_buckets:
             current = old_bucket.head
@@ -212,7 +212,7 @@ class hash_table:
         Reinitializes all buckets while retaining the current table size.
         Resets the element count to zero.
         """
-        self.buckets = [linked_list() for _ in range(self.size)]
+        self.buckets = [LinkedList() for _ in range(self.size)]
         self.element_count = 0
 
     def update(self, key, new_value):

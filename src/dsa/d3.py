@@ -4,15 +4,16 @@
 Run:  python trie.py
 """
 
-class TrieNode:
+class Node:
     def __init__(self):
         self.children = {}
         self.is_word = False
+        self.item_ids = []
 
 
 class Trie:
     def __init__(self, words=()):
-        self.root = TrieNode()
+        self.root = Node()
         self._size = 0
         for word in words:
             self.insert(word)
@@ -23,17 +24,23 @@ class Trie:
     def __contains__(self, word):
         return self.search(word)
 
-    def insert(self, word):
+    def insert(self, word, item_id):
         """Add a word. Returns False if it was already stored."""
         if not isinstance(word, str) or not word:
             raise ValueError("word must be a non-empty string")
+
         node = self.root
+
         for char in word:
-            node = node.children.setdefault(char, TrieNode())
-        if node.is_word:
+            node = node.children.setdefault(char, Node())
+
+        if item_id in node.item_ids:
             return False
+
+        node.item_ids.append(item_id)
         node.is_word = True
         self._size += 1
+
         return True
 
     def _find(self, prefix):
@@ -55,15 +62,21 @@ class Trie:
     def autocomplete(self, prefix=""):
         """Return all words beginning with prefix, in sorted order."""
         start = self._find(prefix)
+
         if start is None:
             return []
-        words, stack = [], [(start, prefix)]
+
+        words, stack = [], [(start, prefix)] # uses a stack??
+
         while stack:
             node, text = stack.pop()
+
             if node.is_word:
-                words.append(text)
+                words.append((text, node.item_ids))
+
             for char in sorted(node.children, reverse=True):
                 stack.append((node.children[char], text + char))
+
         return words
 
     def delete(self, word):

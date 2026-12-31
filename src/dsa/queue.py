@@ -1,19 +1,19 @@
 # Temp fix as I fix import problems
 # TODO: ADD COMPLEXITY TABLE  AND DESC
 
-from src.dsa.linked_list import linked_list
+from src.dsa.linked_list import LinkedList
 
-class queue:
+class Queue:
     """
-    Is derived from the linked_list structure.
-    Dedicated queue commands are interfaces to the
-    linked_list class itself.
+    Is derived from the LinkedList structure.
+    Dedicated Queue commands are interfaces to the
+    LinkedList class itself.
 
     Attributes:
-        ll (linked_list): creates its own linked_list.
+        ll (LinkedList): creates its own LinkedList.
     """
     def __init__(self):
-        self.ll = linked_list()
+        self.ll = LinkedList()
     
     @property
     def size(self):
@@ -25,7 +25,7 @@ class queue:
 
     def enqueue(self,data):
         """
-        Places the data at the end of the queue.
+        Places the data at the end of the Queue.
 
         Args:
             data: The data to be stored.
@@ -39,7 +39,7 @@ class queue:
 
     def dequeue(self):
         """
-        Pops front-most data out of the queue.
+        Pops front-most data out of the Queue.
 
         Returns:
             data: The front-most data after it was popped.
@@ -65,10 +65,10 @@ class queue:
 
     def traverse(self, reverse=False):
         """
-        Is an interface to linked_list.traverse().
+        Is an interface to LinkedList.traverse().
 
         Returns:
-            data: the elements found in the queue.
+            data: the elements found in the Queue.
         """
         return self.ll.traverse(reverse)
 

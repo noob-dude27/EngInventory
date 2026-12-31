@@ -1,12 +1,12 @@
 # NOTE: ai-generated, will refactor soon
 
-from src.dsa.stack import stack
+from src.dsa.stack import Stack
 
 import unittest
 
-class test_normal_cases(unittest.TestCase):
+class TestNormalCases(unittest.TestCase):
     def setUp(self):
-        self.st = stack()
+        self.st = Stack()
 
     def test_push_single(self):
         self.st.push(10)
@@ -37,9 +37,9 @@ class test_normal_cases(unittest.TestCase):
         self.assertEqual(self.st.peek(), 20)
         self.assertEqual(self.st.size, 2)
 
-class test_boundary_cases(unittest.TestCase):
+class TestBoundaryCases(unittest.TestCase):
     def setUp(self):
-        self.st = stack()
+        self.st = Stack()
 
     def test_pop_single_element(self):
         self.st.push(10)
@@ -69,9 +69,9 @@ class test_boundary_cases(unittest.TestCase):
         self.assertTrue(self.st.is_empty())
         self.assertEqual(self.st.size, 0)
 
-class test_edge_cases(unittest.TestCase):
+class TestEdgeCases(unittest.TestCase):
     def setUp(self):
-        self.st = stack()
+        self.st = Stack()
 
     def test_pop_empty(self):
         self.assertIsNone(self.st.pop())

@@ -1,11 +1,11 @@
 # NOTE: ai-generated, will refactor soon
-from src.dsa.queue import queue
+from src.dsa.queue import Queue
 
 import unittest
 
-class test_normal_cases(unittest.TestCase):
+class TestNormalCases(unittest.TestCase):
     def setUp(self):
-        self.q = queue()
+        self.q = Queue()
 
     def test_enqueue_single(self):
         self.q.enqueue(10)
@@ -37,9 +37,9 @@ class test_normal_cases(unittest.TestCase):
         self.assertEqual(self.q.peek(), 10)
         self.assertEqual(self.q.size, 2)
 
-class test_boundary_cases(unittest.TestCase):
+class TestBoundaryCases(unittest.TestCase):
     def setUp(self):
-        self.q = queue()
+        self.q = Queue()
 
     def test_dequeue_single_element(self):
         self.q.enqueue(10)
@@ -68,9 +68,9 @@ class test_boundary_cases(unittest.TestCase):
         self.assertTrue(self.q.is_empty())
         self.assertEqual(self.q.size, 0)
 
-class test_edge_cases(unittest.TestCase):
+class TestEdgeCases(unittest.TestCase):
     def setUp(self):
-        self.q = queue()
+        self.q = Queue()
 
     def test_dequeue_empty(self):
         self.assertIsNone(self.q.dequeue())

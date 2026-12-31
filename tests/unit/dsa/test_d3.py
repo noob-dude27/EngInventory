@@ -4,7 +4,7 @@ from src.dsa.d3 import Trie
 import unittest
 
 
-class test_normal_cases(unittest.TestCase):
+class TestNormalCases(unittest.TestCase):
 
     def setUp(self):
         self.trie = Trie(["car", "cart", "cat", "dog", "do", "dot"])
@@ -40,7 +40,7 @@ class test_normal_cases(unittest.TestCase):
         self.assertEqual(len(self.trie), 6)
 
 
-class test_boundary_cases(unittest.TestCase):
+class TestBoundaryCases(unittest.TestCase):
 
     def test_empty_trie(self):
         trie = Trie()
@@ -62,7 +62,7 @@ class test_boundary_cases(unittest.TestCase):
         self.assertEqual(len(trie), 0)
 
 
-class test_edge_cases(unittest.TestCase):
+class TestEdgeCases(unittest.TestCase):
 
     def setUp(self):
         self.trie = Trie(["car", "cart"])

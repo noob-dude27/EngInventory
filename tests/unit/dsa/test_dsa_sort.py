@@ -1,7 +1,7 @@
-import unittest
 from src.dsa.dsa_sort import dsa_sort
+import unittest
 
-class test_normal_cases(unittest.TestCase):
+class TestNormalCases(unittest.TestCase):
     def test_normal_data(self):
         data = [-4,3,9,2,-1,8,6,-7]
         dsa_sort(data) 
@@ -13,7 +13,7 @@ class test_normal_cases(unittest.TestCase):
         self.assertEqual([-0.39, 0.75, 1, 1.01, 1.02, 3],data)
 
     
-class test_boundary_cases(unittest.TestCase):
+class TestBoundaryCases(unittest.TestCase):
     def test_duplicate_elements(self):
         data = [5,3,5,4,3,9,0,-1,-1]
         dsa_sort(data)
@@ -25,7 +25,7 @@ class test_boundary_cases(unittest.TestCase):
         self.assertEqual([0.9, 0.99, 0.999, 0.99999, 1], data)
 
 
-class test_edge_cases(unittest.TestCase):
+class TestEdgeCases(unittest.TestCase):
     def test_invalid_elements(self):
         data = [False, None, True, 4, 8, -3.54]
         with self.assertRaises(TypeError):

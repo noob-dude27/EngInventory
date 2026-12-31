@@ -1,18 +1,18 @@
 import sqlite3 as sql3
 
 # GENERIC
-class db_manager:
+class DBInterface:
     def __init__(self, path):
         self.path = path
         
         self.connect()
 
-        self.users = users_repository(self)
-        self.items = items_repository(self)
-        self.assets = assets_repository(self)
-        self.loans = loans_repository(self)
-        self.waitlist = waitlist_repository(self)
-        self.categories = categories_repository(self)
+        self.users = UsersRepository(self)
+        self.items = ItemsRepository(self)
+        self.assets = AssetsRepository(self)
+        self.loans = LoansRepository(self)
+        self.waitlist = WaitlistRepository(self)
+        self.categories = CategoriesRepository(self)
         
     def connect(self):
         self.connection = sql3.connect(self.path)
@@ -26,6 +26,12 @@ class db_manager:
     def execute(self, query, params=()):
         self.cursor.execute(query, params)
         return self.cursor
+
+    def count_table(self, table):
+        # improve as needed
+        query = f"SELECT COUNT(*) FROM {table}"
+        self.execute(query)
+        return self.cursor.fetchone()
 
     def fetch_all(self, table, row=None, condition=None):
         query = f"SELECT * FROM {table}"
@@ -76,7 +82,7 @@ class db_manager:
 
 
 # SPECIALIZED
-class users_repository:
+class UsersRepository:
     def __init__(self, database):
         self.database = database
 
@@ -119,7 +125,7 @@ class users_repository:
         self.database.execute(query, (name,reference_no))
         return self.database.cursor.fetchone()
 
-class items_repository:
+class ItemsRepository:
     def __init__(self, database):
         self.database = database
 
@@ -183,7 +189,9 @@ class items_repository:
         """
         return self.database.execute(query).fetchall()
 
-class assets_repository:
+        
+
+class AssetsRepository:
     # NOTE:
     #   Asset conditions: {GOOD, DAMAGED, DEFECTIVE}
     def __init__(self, database):
@@ -237,7 +245,7 @@ class assets_repository:
     def get_assets_by_item_id(self, item_id):
         return self.database.fetch_all("assets", "item_id", item_id)
 
-class loans_repository:
+class LoansRepository:
     def __init__(self, database):
         self.database = database
 
@@ -292,7 +300,7 @@ class loans_repository:
     def get_active_loans(self):
         return self.database.fetch_all("loans", "status", "BORROWED")
 
-class waitlist_repository:
+class WaitlistRepository:
     def __init__(self, database):
         self.database = database
 
@@ -339,7 +347,7 @@ class waitlist_repository:
 
     # --- SPECIAL ---
 
-class categories_repository:
+class CategoriesRepository:
     def __init__(self, database):
         self.database = database
 

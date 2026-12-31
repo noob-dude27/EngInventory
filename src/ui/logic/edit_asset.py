@@ -1,11 +1,11 @@
 from PyQt6.QtWidgets import QDialog
 from src.ui.conv.edit_asset_conv import Ui_Dialog
 
-class edit_asset_window(QDialog):
-    def __init__(self, app_manager, item_id, item_name, item_model, parent=None):
+class EditAssetWindow(QDialog):
+    def __init__(self, item_id, item_name, item_model, parent, database):
         super().__init__(parent)
 
-        self.app = app_manager
+        self.database = database
         self.item_id = item_id
         self.item_name = item_name
         self.item_model = item_model
@@ -33,10 +33,12 @@ class edit_asset_window(QDialog):
         storage_location = self.ui.asset_storage_inp.text()
         date_acquired = self.ui.asset_date_inp.text()
         
-        new_asset = (self.item_id, serial_no, condition, storage_location, date_acquired)
+        new_asset = [self.item_id, serial_no, condition, storage_location, date_acquired]
 
-        print(new_asset)
-
-        self.app.insert_new_asset(new_asset)
+        for index, value in enumerate(new_asset):
+            if not value:
+                new_asset[index] = None
+        
+        self.database.assets.add_asset(new_asset[0], new_asset[1], new_asset[2], new_asset[3], new_asset[4])
 
         return self.close()
