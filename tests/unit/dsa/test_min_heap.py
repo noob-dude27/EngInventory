@@ -1,8 +1,8 @@
-from src.dsa.min_heap import min_heap
+from src.dsa.min_heap import MinHeap
 
 import unittest
 
-class heap_test_helper(unittest.TestCase):
+class HeapTestHelper(unittest.TestCase):
     def assert_min_heap(self, heap):
         for i in range(len(heap.array)):
             left = 2 * i + 1
@@ -14,9 +14,9 @@ class heap_test_helper(unittest.TestCase):
             if right < len(heap.array):
                 self.assertLessEqual(heap.array[i], heap.array[right])
 
-class test_normal_case(heap_test_helper):
+class TestNormalCases(HeapTestHelper):
     def setUp(self):
-        self.mh = min_heap()
+        self.mh = MinHeap()
 
     def test_normal_insert(self):
         values = [10, 7, 11, 5, 4, 13]
@@ -44,9 +44,9 @@ class test_normal_case(heap_test_helper):
         self.assertEqual(values[0], self.mh.extract_min()) # values[0] = 4
         self.assert_min_heap(self.mh)
 
-class test_boundary_case(heap_test_helper):
+class TestBoundaryCases(HeapTestHelper):
     def setUp(self):
-        self.mh = min_heap()
+        self.mh = MinHeap()
 
     def test_mixed_insert(self):
         values = [1000000, 0.001, -500000, 999999.5, -0.5, 250, 0]
@@ -88,9 +88,9 @@ class test_boundary_case(heap_test_helper):
         self.assertFalse(self.mh.delete(8))
         
 
-class test_edge_case(heap_test_helper):
+class TestEdgeCases(HeapTestHelper):
     def setUp(self):
-        self.mh = min_heap()
+        self.mh = MinHeap()
 
     def test_invalid_insert(self):
         values = [3.14, 1, 9.81, 2.71, None, 6, 4.5]

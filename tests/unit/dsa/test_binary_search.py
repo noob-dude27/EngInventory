@@ -1,7 +1,8 @@
-import unittest
 from src.dsa.binary_search import binary_search
+import unittest
 
-class test_normal_cases(unittest.TestCase):
+
+class TestNormalCases(unittest.TestCase):
     def setUp(self):
         self.data = [1, 9, 10, 30, 40, 150, 200]
 
@@ -14,7 +15,7 @@ class test_normal_cases(unittest.TestCase):
     def test_search_at_high(self):
         self.assertEqual(binary_search(self.data, 200), 6)
 
-class test_boundary_cases(unittest.TestCase):
+class TestBoundaryCases(unittest.TestCase):
     def test_search_single(self):
         data = [1]
         self.assertEqual(binary_search(data, 1), 0)
@@ -23,7 +24,7 @@ class test_boundary_cases(unittest.TestCase):
         data = []
         self.assertEqual(binary_search(data, 0), None)
 
-class test_edge_cases(unittest.TestCase):
+class TestEdgeCases(unittest.TestCase):
     def test_unbounded_search(self):
         data = [1, 9, 10]
         self.assertEqual(binary_search(data, 3), None) # always out of bounds

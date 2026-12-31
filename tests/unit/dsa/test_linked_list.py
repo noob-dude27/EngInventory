@@ -1,13 +1,13 @@
 # Test by: EZRA FORTUNADO
 # TODO: Improve readability of code
 
-from src.dsa.linked_list import linked_list, node
+from src.dsa.linked_list import LinkedList
 
 import unittest
 
-class test_normal_cases(unittest.TestCase):
+class testNormalCases(unittest.TestCase):
     def setUp(self):
-        self.ll = linked_list()
+        self.ll = LinkedList()
 
     def test_insert_at_head(self):
         data = [10,20,30,40]
@@ -93,9 +93,9 @@ class test_normal_cases(unittest.TestCase):
         self.ll.update_node(self.ll.get_at_pos(0), 40)
         self.assertEqual(self.ll.traverse(), [40])
 
-class test_boundary_cases(unittest.TestCase):
+class testBoundaryCases(unittest.TestCase):
     def setUp(self):
-        self.ll = linked_list()
+        self.ll = LinkedList()
         
     def test_traversal_with_mixed_elements(self):
         data = [10, -30, "Hello world", None, 10.00]
@@ -139,9 +139,9 @@ class test_boundary_cases(unittest.TestCase):
         self.assertIsNone(self.ll.head)
         self.assertIsNone(self.ll.tail)
 
-class test_edge_cases(unittest.TestCase):
+class testEdgeCases(unittest.TestCase):
     def setUp(self):
-        self.ll = linked_list()
+        self.ll = LinkedList()
 
     def test_empty_traversal(self):
         self.assertEqual(self.ll.traverse(), [])

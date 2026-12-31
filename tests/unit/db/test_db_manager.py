@@ -1,4 +1,4 @@
-from src.db.db_manager import db_manager
+from db.db_interface import db_manager
 import unittest
 
 class test_normal_cases(unittest.TestCase):

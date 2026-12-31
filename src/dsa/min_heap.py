@@ -1,12 +1,12 @@
-class min_heap:
+class MinHeap:
     """
     This heap implementation is made using the python list.
-    A min_heap is a binary tree which puts the smallest elements at the root,
+    A MinHeap is a binary tree which puts the smallest elements at the root,
     which also means that a parent is always smaller than or equal to its children.
 
     Attributes:
         array: The array in question must only contain comparable values for
-        the min_heap to function.
+        the MinHeap to function.
     """
 
     def __init__(self):
@@ -37,7 +37,7 @@ class min_heap:
 
     def extract_min(self):
         """
-        Extracts the first element of the min_heap, 
+        Extracts the first element of the MinHeap, 
         which is the smallest value.
 
         Returns:
@@ -57,7 +57,7 @@ class min_heap:
 
     def heapify(self, index, boundary):
         """
-        Enforces the min_heap property within a subtree.
+        Enforces the MinHeap property within a subtree.
         To rebuild the internal heap array, use build_heap()
 
         Args:
@@ -84,7 +84,7 @@ class min_heap:
     # --- MISC ---
     def build_heap(self):
         """
-        Builds/Rebuilds the internal array into a min_heap.
+        Builds/Rebuilds the internal array into a MinHeap.
         """
         size = len(self.array)
         last_non_leaf = size // 2 - 1
@@ -95,7 +95,7 @@ class min_heap:
 
     def delete(self, value):
         """
-        Deletes the value contained within the min_heap
+        Deletes the value contained within the MinHeap
 
         Args:
             value: The value to be deleted

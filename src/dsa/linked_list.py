@@ -3,7 +3,7 @@
 
 # TODO: ADD COMPLEXITY TABLE  AND DESC
 
-class node:
+class Node:
     """
     Represents a single node in a doubly linked list.
 
@@ -18,7 +18,7 @@ class node:
         self.next = None
 
 
-class linked_list:
+class LinkedList:
     """
     Implements a doubly linked list.
 
@@ -128,7 +128,7 @@ class linked_list:
         Returns:
             node: The newly created node.
         """
-        new = node(data)
+        new = Node(data)
 
         if self.head == None:
             self.head = new
@@ -152,7 +152,7 @@ class linked_list:
         Returns:
             node: The newly created node.
         """
-        new = node(data)
+        new = Node(data)
 
         if self.head == None:
             self.head = new
@@ -191,7 +191,7 @@ class linked_list:
         if position == self.size:
             return self.insert_at_tail(data)
 
-        new = node(data)
+        new = Node(data)
         old = self.get_at_pos(position - 1)
 
         new.next = old.next
@@ -275,7 +275,7 @@ class linked_list:
 
     def remove_node(self, node):
         """
-        Removes the supplied node from the linked_list itself
+        Removes the supplied node from the LinkedList itself
 
         Args:
             data: The value to search for and remove.
@@ -308,13 +308,13 @@ class linked_list:
         Overwrites the node's data with new_data.
 
         Args:
-            node_: A linked_list node
+            node_: A LinkedList node
             new_data: The new data to be applied
         Returns:
             bool: Returns true if success, false otherwise.
         """
 
-        if not isinstance(node_ ,node):
+        if not isinstance(node_ ,Node):
             return False
             
         node_.data = new_data

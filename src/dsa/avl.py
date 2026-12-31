@@ -9,9 +9,6 @@ Usage:
     python avl_tree.py --test   # run the built-in unit tests
 """
 
-import unittest
-
-
 class Node:
     def __init__(self, key):
         self.key = key
