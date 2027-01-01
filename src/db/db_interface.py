@@ -189,7 +189,25 @@ class ItemsRepository:
         """
         return self.database.execute(query).fetchall()
 
-        
+    # Meh, I thought I needed this.
+    def get_clean_item_per_batch(self, limit, page):
+        offset = (page - 1) * limit
+        query = f"""
+            SELECT
+                items.item_id,
+                items.name,
+                categories.category,
+                items.manufacturer,
+                items.model,
+                items.img_location
+            FROM items
+            LEFT JOIN categories
+                ON items.category_id = categories.category_id
+            ORDER BY item_id
+            LIMIT ? OFFSET ?
+        """
+        self.database.execute(query, (limit, offset))
+        return self.database.cursor.fetchall()
 
 class AssetsRepository:
     # NOTE:
